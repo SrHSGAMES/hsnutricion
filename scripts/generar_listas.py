@@ -21,7 +21,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from generar_recetas import (  # noqa: E402
+from generar_recetas import (
+    href_ficha,  # noqa: E402
     SITE_URL, ROOT, DATA_JS, RECETAS_JS, LINEA_REVISION, REVISION_ISO, es, esc, formatear_nombre, slug,
     parse_recetas, parse_foods, calcular_macros, render_recetas_paginadas,
 )
@@ -247,7 +248,7 @@ CATEGORIAS_SALUDABLES = [
 def fila_alimento(f, columnas):
     nombre = esc(formatear_nombre(f["nombre"]))
     celdas = "".join(f"<td>{c(f)}</td>" for c in columnas)
-    return (f'            <tr><td class="ranking-nombre"><a href="alimento-{slug(f["id"])}.html">{nombre}</a></td>{celdas}'
+    return (f'            <tr><td class="ranking-nombre"><a href="{href_ficha(f["id"])}">{nombre}</a></td>{celdas}'
             f'<td>{GR.badge(f["rating"])}</td></tr>')
 
 
@@ -319,7 +320,7 @@ def render_pagina_alimentos_saludables(foods, marco, otras):
          "No. La nota resume la calidad del alimento, no la cantidad adecuada: los frutos secos y el aceite, por ejemplo, tienen nota A pero son muy calóricos, "
          "y algunas personas (alergias, enfermedades renales, tratamientos) deben consultar antes con un profesional."),
     ]
-    jsonld_items = [(f["nombre"], f'{SITE_URL}/alimento-{slug(f["id"])}.html') for f in sorted(sel, key=lambda f: -f["fibra"])[:30]]
+    jsonld_items = [(f["nombre"], f'{SITE_URL}/{href_ficha(f["id"])}') for f in sorted(sel, key=lambda f: -f["fibra"])[:30]]
     cuerpo = envolver_pagina(h1, respuesta, criterio, "".join(bloques), faqs, otras, slug_p,
                              crumbs=[("Inicio", "index.html"), ("Alimentos", "index.html#alimentos")], extra="")
     return dict(slug=slug_p, h1=h1, titulo=titulo, n=n, emoji="🥦", unidad="alimentos", faqs=faqs, cuerpo=cuerpo,
@@ -358,7 +359,7 @@ def render_pagina_alimentos_poco_saludables(foods, marco, otras):
          "Porque la IARC la clasifica como carcinógena para las personas y los metaanálisis asocian su consumo con más riesgo de cáncer colorrectal y de mortalidad. "
          "Tienes los estudios en la ficha de cada embutido y en nuestra guía de ultraprocesados."),
     ]
-    jsonld_items = [(f["nombre"], f'{SITE_URL}/alimento-{slug(f["id"])}.html') for f in sorted(sel, key=lambda f: (-ORDEN_NOTA[f["rating"]], f["nombre"]))[:30]]
+    jsonld_items = [(f["nombre"], f'{SITE_URL}/{href_ficha(f["id"])}') for f in sorted(sel, key=lambda f: (-ORDEN_NOTA[f["rating"]], f["nombre"]))[:30]]
     extra = '<p class="food-motivo">Más información: <a href="guia-ultraprocesados.html">guía de ultraprocesados</a> · <a href="guia-alcohol.html">guía del alcohol</a>.</p>'
     cuerpo = envolver_pagina(h1, respuesta, criterio, "".join(bloques), faqs, otras, slug_p,
                              crumbs=[("Inicio", "index.html"), ("Alimentos", "index.html#alimentos")], extra=extra)

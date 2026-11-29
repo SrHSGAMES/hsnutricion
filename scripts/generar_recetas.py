@@ -42,19 +42,42 @@ def es(valor):
 
 
 def formatear_nombre(nombre):
+    """Nombre para mostrar. En español solo va con mayúscula la primera palabra ("Café solo", no "Café Solo"):
+    se respeta la capitalización del dato (que ya trae las siglas y los nombres propios, como AOVE o Brasil)
+    y solo se asegura la mayúscula inicial. Lo que va entre paréntesis queda en minúscula."""
     idx = nombre.find("(")
     principal = (nombre[:idx] if idx != -1 else nombre).strip()
     parentesis = (nombre[idx:] if idx != -1 else "").lower()
-    palabras = []
-    for i, palabra in enumerate(p for p in principal.split(" ") if p):
-        es_sigla = len(palabra) >= 2 and palabra == palabra.upper() and palabra != palabra.lower()
-        if es_sigla:
-            palabras.append(palabra)
-        else:
-            low = palabra.lower()
-            palabras.append(low if (i > 0 and low in CONECTORES) else low[0].upper() + low[1:])
-    resultado = " ".join(palabras)
+    resultado = principal[:1].upper() + principal[1:]
     return f"{resultado} {parentesis}" if parentesis else resultado
+
+
+# Fichas fusionadas: el alimento en seco y cocinado (o crudo y cocido) eran dos páginas casi idénticas.
+# Ahora viven en una sola ficha (la del primer id) con una sección para el otro estado; la URL antigua redirige.
+# principal -> (secundario, nombre base, estado del principal, estado del secundario, ancla de la sección)
+FICHAS_FUSIONADAS = {
+    "arroz_blanco": ("arroz_blanco_seco", "Arroz blanco", "cocido", "en seco (crudo)", "en-seco"),
+    "arroz_integral": ("arroz_integral_seco", "Arroz integral", "cocido", "en seco (crudo)", "en-seco"),
+    "pasta_blanca": ("pasta_blanca_seca", "Pasta blanca", "cocida", "en seco (cruda)", "en-seco"),
+    "pasta_integral": ("pasta_integral_seca", "Pasta integral", "cocida", "en seco (cruda)", "en-seco"),
+    "quinoa": ("quinoa_seca", "Quinoa", "cocida", "en seco (cruda)", "en-seco"),
+    "cuscus": ("cuscus_seco", "Cuscús", "cocido", "en seco", "en-seco"),
+    "bulgur": ("bulgur_seco", "Bulgur", "cocido", "en seco", "en-seco"),
+    "mijo": ("mijo_seco", "Mijo", "cocido", "en seco", "en-seco"),
+    "trigo_sarraceno": ("trigo_sarraceno_seco", "Trigo sarraceno", "cocido", "en seco", "en-seco"),
+    "cebada": ("cebada_seca", "Cebada perlada", "cocida", "en seco", "en-seco"),
+    "ia_lentejas": ("lentejas_cocidas", "Lentejas", "en seco (crudas)", "cocidas", "cocidas"),
+    "ia_patata": ("ia_patata_cocida", "Patata", "cruda", "cocida", "cocida"),
+}
+FICHA_SECUNDARIA = {sec: (principal, ancla) for principal, (sec, _b, _e1, _e2, ancla) in FICHAS_FUSIONADAS.items()}
+
+
+def href_ficha(food_id):
+    """Enlace a la ficha de un alimento (los secundarios de una fusión apuntan a su sección en la principal)."""
+    if food_id in FICHA_SECUNDARIA:
+        principal, ancla = FICHA_SECUNDARIA[food_id]
+        return f"alimento-{slug(principal)}.html#{ancla}"
+    return f"alimento-{slug(food_id)}.html"
 
 
 def _chunk_between_ids(text, start_marker="const FOODS = [", end_marker="\n];"):
@@ -319,7 +342,7 @@ def render_ingrediente(ing, foods):
             apertura = f'<button type="button" class="ingrediente-link" data-food-id="{esc(food["id"])}">'
             cierre = "</button>"
         else:
-            apertura = f'<a class="ingrediente-link" href="alimento-{slug(food["id"])}.html" data-food-id="{esc(food["id"])}">'
+            apertura = f'<a class="ingrediente-link" href="{href_ficha(food["id"])}" data-food-id="{esc(food["id"])}">'
             cierre = "</a>"
         return f'''      <li{li_class}>
         {apertura}

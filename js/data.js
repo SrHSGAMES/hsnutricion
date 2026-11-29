@@ -394,7 +394,23 @@ const FOODS = [
     emoji: "🍝",
     rating: "C",
     kcal: 131, carbs: 25, azucares: 0.6, proteinas: 5, grasas: 1.1, grasasSat: 0.2, fibra: 1.3, sodio: 1,
-    motivo: "Refinada y con poca fibra frente a su versión integral.",
+    motivo: "La pasta blanca se elabora con harina de trigo refinada, así que tiene poca fibra frente a la integral. Aun así, por su textura compacta tiene un índice glucémico más bajo que el pan blanco y, en los ensayos, tomada dentro de una dieta de índice glucémico bajo no hizo ganar peso [1]. La versión integral es mejor opción: el consumo de cereales integrales se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. Al dente y acompañada de verduras, legumbres o pescado, la pasta encaja en una dieta saludable; lo que más cuenta son la cantidad y la salsa.",
+    estudios: [
+      {
+        "pmid": "29615407",
+        "titulo": "Effect of pasta in the context of low-glycaemic index dietary patterns on body weight and markers of adiposity: a systematic review and meta-analysis of randomised controlled trials in adults.",
+        "revista": "BMJ open",
+        "anio": "2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29615407/"
+      },
+      {
+        "pmid": "27301975",
+        "titulo": "Whole grain consumption and risk of cardiovascular disease, cancer, and all cause and cause specific mortality: systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27301975/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Pasta integral (cocida)",
@@ -507,7 +523,30 @@ const FOODS = [
     emoji: "🍯",
     rating: "C",
     kcal: 304, carbs: 82, azucares: 82, proteinas: 0.3, grasas: 0, grasasSat: 0, fibra: 0.2, sodio: 4,
-    motivo: "Sigue siendo mayoritariamente azúcar; solo aporta ventaja frente al azúcar de mesa en pequeñas cantidades de antioxidantes.",
+    motivo: "La miel es, sobre todo, azúcar (82 g por 100 g, principalmente fructosa y glucosa), con pequeñas cantidades de polifenoles, enzimas y minerales [1]. Cuenta como azúcar libre, igual que el azúcar de mesa, así que conviene limitarla. En niños mayores de un año, una cucharadita probablemente alivia algo la tos aguda más que no tratarla [2], pero nunca debe darse a menores de 12 meses, por el riesgo de botulismo del lactante [3]. La calificamos C: un endulzante con algo más que el azúcar, pero endulzante al fin y al cabo.",
+    estudios: [
+      {
+        "pmid": "19155427",
+        "titulo": "Honey for nutrition and health: a review.",
+        "revista": "Journal of the American College of Nutrition",
+        "anio": "2008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19155427/"
+      },
+      {
+        "pmid": "29633783",
+        "titulo": "Honey for acute cough in children.",
+        "revista": "The Cochrane database of systematic reviews",
+        "anio": "2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29633783/"
+      },
+      {
+        "pmid": "25882077",
+        "titulo": "Infant botulism: review and clinical update.",
+        "revista": "Pediatric neurology",
+        "anio": "2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25882077/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Fruta fresca entera",
@@ -525,7 +564,30 @@ const FOODS = [
     emoji: "🥛",
     rating: "C",
     kcal: 61, carbs: 4.8, azucares: 4.8, proteinas: 3.2, grasas: 3.3, grasasSat: 1.9, fibra: 0, sodio: 44,
-    motivo: "Buena fuente de proteína y calcio, pero con más grasa saturada de la necesaria para consumo diario elevado.",
+    motivo: "La leche entera aporta proteína de calidad (3,2 g por 100 ml), calcio, yodo y vitamina B12, con 3,3 g de grasa, de la que más de la mitad es saturada. La investigación reciente indica que los lácteos enteros tienen una relación neutra o incluso favorable con la salud cardiometabólica [1] y que la leche, el yogur y el queso no se asocian a más riesgo cardiovascular, sean enteros o desnatados [2]. Aun así, reducir la grasa saturada del conjunto de la dieta disminuye los eventos cardiovasculares [3], y la entera tiene casi el doble de calorías que la desnatada. La calificamos C: si tomas mucha leche cada día, la semidesnatada o la desnatada ajustan mejor la grasa y las calorías.",
+    estudios: [
+      {
+        "pmid": "31904812",
+        "titulo": "Potential Cardiometabolic Health Benefits of Full-Fat Dairy: The Evidence Base.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31904812/"
+      },
+      {
+        "pmid": "40088974",
+        "titulo": "Regular-fat and low-fat dairy foods and cardiovascular diseases: perspectives for future dietary recommendations.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2025",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40088974/"
+      },
+      {
+        "pmid": "32428300",
+        "titulo": "Reduction in saturated fat intake for cardiovascular disease.",
+        "revista": "The Cochrane database of systematic reviews",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32428300/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Leche desnatada / semidesnatada",
@@ -549,7 +611,16 @@ const FOODS = [
     emoji: "🥛",
     rating: "A",
     kcal: 34, carbs: 5, azucares: 5, proteinas: 3.4, grasas: 0.1, grasasSat: 0.1, fibra: 0, sodio: 42,
-    motivo: "Buena fuente de proteína y calcio con muy poca grasa.",
+    motivo: "La leche desnatada conserva la proteína (3,4 g por 100 ml), el calcio y el potasio de la leche, con casi nada de grasa y solo 34 kcal por 100 ml: un vaso aporta unos 7 g de proteína. Las guías la han recomendado por tener menos grasa saturada, aunque la evidencia más reciente indica que la leche, el yogur y el queso tienen una relación neutra con el riesgo cardiovascular, sean desnatados o enteros [1]. Lo calificamos A: una forma sencilla de tomar lácteos con pocas calorías, sin que haga falta descartar la leche entera si la prefieres.",
+    estudios: [
+      {
+        "pmid": "40088974",
+        "titulo": "Regular-fat and low-fat dairy foods and cardiovascular diseases: perspectives for future dietary recommendations.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2025",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40088974/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -560,7 +631,23 @@ const FOODS = [
     emoji: "🍮",
     rating: "D",
     kcal: 105, carbs: 17, azucares: 16, proteinas: 3.5, grasas: 3, grasasSat: 2, fibra: 0, sodio: 55,
-    motivo: "El azúcar añadido casi duplica las calorías de un yogur natural sin aportar más nutrientes.",
+    motivo: "Un yogur de sabores azucarado parte de la misma base que el natural, con los beneficios que se han descrito para el yogur [1], pero lleva 16 g de azúcares por 100 g, de los que unos 11 g son añadidos: en un envase de 125 g, unas 3-4 cucharaditas de azúcar añadido. Reducir los azúcares libres ayuda a controlar el peso, y aumentarlos lo hace subir [2]; la OMS recomienda que no pasen del 10 % de las calorías diarias. Lo calificamos D: mejor un yogur natural con fruta troceada.",
+    estudios: [
+      {
+        "pmid": "32447398",
+        "titulo": "Yogurt, cultured fermented milk, and health: a systematic review.",
+        "revista": "Nutrition reviews",
+        "anio": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32447398/"
+      },
+      {
+        "pmid": "23321486",
+        "titulo": "Dietary sugars and body weight: systematic review and meta-analyses of randomised controlled trials and cohort studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23321486/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Yogur natural (o griego) sin azúcar + fruta",
@@ -577,8 +664,24 @@ const FOODS = [
     categorias: ["Lácteos"],
     emoji: "🥣",
     rating: "A",
-    kcal: 59, carbs: 3.6, azucares: 3.6, proteinas: 10, grasas: 0.4, grasasSat: 0.3, fibra: 0, sodio: 36,
-    motivo: "Alto en proteína, bajo en azúcar y con probióticos beneficiosos para la microbiota.",
+    kcal: 61, carbs: 4.7, azucares: 4.7, proteinas: 3.5, grasas: 3.3, grasasSat: 2.1, fibra: 0, sodio: 46,
+    motivo: "El yogur natural sin azúcar aporta proteína, calcio y las bacterias vivas del fermento, con muy poco azúcar (el propio de la leche). Una revisión sistemática de 108 estudios asocia el yogur y las leches fermentadas con mejor digestión de la lactosa y, de forma consistente, con menos riesgo de diabetes tipo 2 y de cáncer colorrectal y mejor mantenimiento del peso y salud cardiovascular, ósea y digestiva [1]. Las bacterias de la fermentación son una de sus diferencias con la leche [2]. Lo calificamos A, siempre natural: para endulzarlo, mejor fruta troceada o canela que azúcar.",
+    estudios: [
+      {
+        "pmid": "32447398",
+        "titulo": "Yogurt, cultured fermented milk, and health: a systematic review.",
+        "revista": "Nutrition reviews",
+        "anio": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32447398/"
+      },
+      {
+        "pmid": "30452699",
+        "titulo": "Yogurt and other fermented foods as sources of health-promoting bacteria.",
+        "revista": "Nutrition reviews",
+        "anio": "2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30452699/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -589,7 +692,23 @@ const FOODS = [
     emoji: "🧀",
     rating: "C",
     kcal: 400, carbs: 1.3, azucares: 0.5, proteinas: 25, grasas: 33, grasasSat: 21, fibra: 0, sodio: 700,
-    motivo: "Muy nutritivo en proteína y calcio, pero denso en grasas saturadas y sodio, por lo que conviene moderar la ración.",
+    motivo: "El queso curado concentra proteína (25 g por 100 g) y calcio, pero también grasa saturada (21 g) y sal (700 mg de sodio). En los estudios de cohortes, el consumo de queso se asocia con una mortalidad y una enfermedad cardiovascular algo menores [1], aunque es una relación observacional y de efecto pequeño. Su sal sí es un motivo claro para moderarlo: reducir la sal baja la tensión arterial [2]. Lo calificamos C: un par de cuñas finas caben en una dieta saludable, pero no en grandes cantidades a diario.",
+    estudios: [
+      {
+        "pmid": "37328108",
+        "titulo": "Cheese consumption and multiple health outcomes: an umbrella review and updated meta-analysis of prospective studies.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2023",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37328108/"
+      },
+      {
+        "pmid": "23558162",
+        "titulo": "Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23558162/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Queso fresco batido 0%",
@@ -627,7 +746,16 @@ const FOODS = [
     emoji: "🍦",
     rating: "D",
     kcal: 340, carbs: 3, azucares: 3, proteinas: 2.2, grasas: 35, grasasSat: 22, fibra: 0, sodio: 43,
-    motivo: "Muy concentrada en grasas saturadas; usada con frecuencia en salsas eleva mucho la ingesta calórica.",
+    motivo: "La nata para cocinar tiene unas 340 kcal por 100 g y 35 g de grasa, de la que 22 g es saturada; usada en salsas y cremas, añade muchas calorías sin apenas otros nutrientes. Reducir la grasa saturada de la dieta y sustituirla por grasas insaturadas disminuye los eventos cardiovasculares [1]. La calificamos D: para dar cremosidad, mejor yogur natural, queso fresco batido, bebida de soja o un buen chorro de aceite de oliva.",
+    estudios: [
+      {
+        "pmid": "32428300",
+        "titulo": "Reduction in saturated fat intake for cardiovascular disease.",
+        "revista": "The Cochrane database of systematic reviews",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32428300/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Yogur griego natural o leche evaporada desnatada",
@@ -645,7 +773,16 @@ const FOODS = [
     emoji: "🥫",
     rating: "D",
     kcal: 680, carbs: 1, azucares: 1, proteinas: 1, grasas: 75, grasasSat: 11, fibra: 0, sodio: 550,
-    motivo: "Muy densa en calorías y grasa; fácil de consumir en exceso al acompañar otros platos.",
+    motivo: "La mayonesa es una emulsión de aceite, huevo y vinagre o limón: 680 kcal por 100 g, casi todo grasa. Si se hace con aceites ricos en grasas insaturadas, como el de oliva o el de girasol, el tipo de grasa es mejor que el de las grasas saturadas [1], pero eso no compensa la cantidad: una cucharada sopera ronda las 100 kcal, y se sirve con generosidad. La calificamos D: casera con aceite de oliva y en poca cantidad, mejor; para aliñar a diario, un chorrito de AOVE o una salsa de yogur natural con limón y hierbas.",
+    estudios: [
+      {
+        "pmid": "39053603",
+        "titulo": "Health Effects of Various Edible Vegetable Oil: An Umbrella Review.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39053603/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Yogur griego + mostaza + AOVE",
@@ -697,7 +834,23 @@ const FOODS = [
     emoji: "🧃",
     rating: "D",
     kcal: 45, carbs: 10.4, azucares: 9.8, proteinas: 0.5, grasas: 0.1, grasasSat: 0, fibra: 0.2, sodio: 5,
-    motivo: "Al exprimir y filtrar la fruta se pierde casi toda la fibra, por lo que el azúcar se absorbe casi tan rápido como en un refresco.",
+    motivo: "El zumo envasado, aunque sea 100 % fruta, ha perdido casi toda la fibra: su azúcar (unos 20 g en un vaso) se toma rápido, un vaso equivale a varias piezas de fruta y sacia mucho menos que comerlas. En grandes cohortes, tomar zumo de fruta se asoció con un ligero aumento del riesgo de diabetes tipo 2 [1], y en niños se relaciona con caries y con un pequeño aumento de peso [2]. Si además lleva azúcar añadido o es un néctar, se parece todavía más a un refresco. Lo calificamos D: mejor la fruta entera y, para beber, agua.",
+    estudios: [
+      {
+        "pmid": "26199070",
+        "titulo": "Consumption of sugar sweetened beverages, artificially sweetened beverages, and fruit juice and incidence of type 2 diabetes: systematic review, meta-analysis, and estimation of population attributable fraction.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26199070/"
+      },
+      {
+        "pmid": "29659683",
+        "titulo": "Review of 100% Fruit Juice and Chronic Health Conditions: Implications for Sugar-Sweetened Beverage Policy.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29659683/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Fruta entera (por ejemplo naranja)",
@@ -715,7 +868,30 @@ const FOODS = [
     emoji: "🍟",
     rating: "E",
     kcal: 536, carbs: 53, azucares: 0.5, proteinas: 7, grasas: 34, grasasSat: 15, fibra: 4.4, sodio: 700,
-    motivo: "Fritas en aceite a alta temperatura y muy saladas: mucha densidad calórica y sodio en poca cantidad de producto.",
+    motivo: "Las patatas fritas de bolsa son patata frita en aceite y salada: 536 kcal y 700 mg de sodio por 100 g, y es muy fácil acabarse la bolsa. Los estudios no encuentran pruebas convincentes contra la patata en sí, pero sí relacionan de forma repetida las patatas fritas con más obesidad y diabetes tipo 2 [1], y un consumo alto de patata en general con más diabetes [2]. Además, reducir la sal baja la tensión arterial [3]. Las calificamos E: mejor para ocasiones contadas; para picar, frutos secos naturales, palomitas caseras o bastones de verdura.",
+    estudios: [
+      {
+        "pmid": "27413134",
+        "titulo": "Potatoes and risk of obesity, type 2 diabetes, and cardiovascular disease in apparently healthy adults: a systematic review of clinical intervention and observational studies.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27413134/"
+      },
+      {
+        "pmid": "30144898",
+        "titulo": "Potato consumption and risk of type 2 diabetes: A dose-response meta-analysis of cohort studies.",
+        "revista": "Clinical nutrition ESPEN",
+        "anio": "2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30144898/"
+      },
+      {
+        "pmid": "23558162",
+        "titulo": "Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23558162/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Patata al horno con piel",
@@ -835,7 +1011,23 @@ const FOODS = [
     emoji: "🥚",
     rating: "B",
     kcal: 155, carbs: 1.1, azucares: 1.1, proteinas: 13, grasas: 11, grasasSat: 3.3, fibra: 0, sodio: 124,
-    motivo: "Proteína de alto valor biológico, vitaminas y minerales; buena opción dentro de una dieta variada.",
+    motivo: "El huevo aporta proteína de alto valor biológico (unos 8 g en un huevo de 60 g), vitaminas B12 y D, colina y luteína. Su colesterol preocupó durante años, pero en tres grandes cohortes y en un metaanálisis con 1,7 millones de personas, comer hasta un huevo al día no se asoció con más enfermedad cardiovascular [1]. Un metaanálisis anterior sí apuntó a una posible relación con más diabetes tipo 2 y, en quienes ya tienen diabetes, con más riesgo cardiovascular [2]. Por eso lo calificamos B: una buena opción dentro de una dieta variada, mejor cocido, a la plancha o en tortilla con poco aceite, y con más moderación si tienes diabetes.",
+    estudios: [
+      {
+        "pmid": "32132002",
+        "titulo": "Egg consumption and risk of cardiovascular disease: three large prospective US cohort studies, systematic review, and updated meta-analysis.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32132002/"
+      },
+      {
+        "pmid": "23676423",
+        "titulo": "Egg consumption in relation to risk of cardiovascular disease and diabetes: a systematic review and meta-analysis.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23676423/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -846,7 +1038,23 @@ const FOODS = [
     emoji: "🍫",
     rating: "D",
     kcal: 535, carbs: 59, azucares: 51, proteinas: 7.6, grasas: 30, grasasSat: 18, fibra: 3.4, sodio: 79,
-    motivo: "Alto contenido en azúcar y grasa saturada, con poco cacao real en comparación con el chocolate negro.",
+    motivo: "El chocolate con leche tiene mucho menos cacao que el negro y mucho más azúcar: más de la mitad de su peso (51 g por 100 g). Los efectos favorables del chocolate que se han visto en ensayos, en la función vascular y la tensión arterial, se deben a los flavanoles del cacao [1], que aquí están muy diluidos, mientras que tomar más azúcares libres se asocia con ganar peso [2]. Lo calificamos D: si te apetece chocolate, una onza de negro de 70-85 % satisface con menos cantidad y menos azúcar.",
+    estudios: [
+      {
+        "pmid": "22301923",
+        "titulo": "Effects of chocolate, cocoa, and flavan-3-ols on cardiovascular health: a systematic review and meta-analysis of randomized trials.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22301923/"
+      },
+      {
+        "pmid": "23321486",
+        "titulo": "Dietary sugars and body weight: systematic review and meta-analyses of randomised controlled trials and cohort studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23321486/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Chocolate negro ≥ 85% cacao",
@@ -864,7 +1072,23 @@ const FOODS = [
     emoji: "🍫",
     rating: "B",
     kcal: 598, carbs: 22, azucares: 7, proteinas: 8, grasas: 43, grasasSat: 25, fibra: 11, sodio: 20,
-    motivo: "Bajo en azúcar y rico en antioxidantes, aunque calórico: la ración recomendada es pequeña (1-2 onzas).",
+    motivo: "El chocolate negro con 85 % de cacao o más tiene poco azúcar (7 g por 100 g) y mucho cacao, que es lo que aporta fibra, magnesio y flavanoles. En ensayos clínicos, el chocolate y el cacao ricos en flavanoles mejoraron la función de los vasos sanguíneos y la sensibilidad a la insulina y bajaron ligeramente la tensión arterial [1][2]. Pero es muy calórico (598 kcal por 100 g) y con mucha grasa saturada de la manteca de cacao, así que la ración sensata son 1-2 onzas. Lo calificamos B: un buen sustituto de otros dulces, en poca cantidad.",
+    estudios: [
+      {
+        "pmid": "22301923",
+        "titulo": "Effects of chocolate, cocoa, and flavan-3-ols on cardiovascular health: a systematic review and meta-analysis of randomized trials.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22301923/"
+      },
+      {
+        "pmid": "19289648",
+        "titulo": "Cocoa and cardiovascular health.",
+        "revista": "Circulation",
+        "anio": "2009",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19289648/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -875,7 +1099,23 @@ const FOODS = [
     emoji: "🍪",
     rating: "D",
     kcal: 480, carbs: 65, azucares: 25, proteinas: 6.5, grasas: 20, grasasSat: 9, fibra: 2, sodio: 400,
-    motivo: "Harina refinada, azúcar y grasas de baja calidad combinadas en un producto muy calórico y poco saciante.",
+    motivo: "Las galletas tipo María o rellenas combinan harina refinada, azúcar (25 g por 100 g) y grasas, a menudo de palma, con unas 480 kcal por 100 g y poca fibra: cuatro galletas apenas sacian. Son ultraprocesados: su consumo elevado se asocia con más diabetes tipo 2, mortalidad cardiovascular y trastornos mentales comunes [1], y con más sobrepeso y obesidad [2]. Las calificamos D: si las tomas, que sea de forma ocasional; para desayunar o merendar, mejor pan integral, fruta, yogur natural o un puñado de frutos secos.",
+    estudios: [
+      {
+        "pmid": "38418082",
+        "titulo": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38418082/"
+      },
+      {
+        "pmid": "32796919",
+        "titulo": "Ultra-processed food and the risk of overweight and obesity: a systematic review and meta-analysis of observational studies.",
+        "revista": "International journal of obesity (2005)",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32796919/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Avena + fruta + un poco de canela",
@@ -893,7 +1133,30 @@ const FOODS = [
     emoji: "🥣",
     rating: "E",
     kcal: 380, carbs: 84, azucares: 37, proteinas: 6, grasas: 3, grasasSat: 1, fibra: 3, sodio: 500,
-    motivo: "Gran cantidad de azúcar añadido y poca fibra pese a la apariencia de producto 'integral'.",
+    motivo: "Muchos cereales de desayuno de chocolate, miel o «para niños» llevan más de un 30 % de azúcar (37 g por 100 g en nuestra ficha) y poca fibra, aunque el envase destaque el cereal o las vitaminas añadidas. Son ultraprocesados, y su consumo elevado se asocia con más diabetes tipo 2, mortalidad cardiovascular y otros problemas de salud [1]; además, tomar más azúcares libres se asocia con ganar peso [2]. Los calificamos E: para desayunar, mejor copos de avena, muesli sin azúcar o pan integral, que sí aportan cereal integral, cuyo consumo se asocia con menos enfermedad cardiovascular y mortalidad [3].",
+    estudios: [
+      {
+        "pmid": "38418082",
+        "titulo": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38418082/"
+      },
+      {
+        "pmid": "23321486",
+        "titulo": "Dietary sugars and body weight: systematic review and meta-analyses of randomised controlled trials and cohort studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23321486/"
+      },
+      {
+        "pmid": "27301975",
+        "titulo": "Whole grain consumption and risk of cardiovascular disease, cancer, and all cause and cause specific mortality: systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27301975/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Avena integral sin azúcar",
@@ -911,7 +1174,23 @@ const FOODS = [
     emoji: "🌾",
     rating: "A",
     kcal: 389, carbs: 66, azucares: 0.8, proteinas: 17, grasas: 7, grasasSat: 1.2, fibra: 10, sodio: 2,
-    motivo: "Excelente aporte de fibra soluble (beta-glucanos) y proteína vegetal.",
+    motivo: "La avena integral aporta fibra (10 g por 100 g), proteína vegetal (17 g) y, sobre todo, betaglucano, una fibra soluble y viscosa. Los ensayos clínicos muestran que tomar al menos 3 g de betaglucano de avena al día baja el colesterol LDL y el total [1], y también el colesterol no-HDL y la apoB, otros marcadores de riesgo cardiovascular [2]. Para llegar a esos 3 g hacen falta unos 70-80 g de copos; una ración habitual (40 g) aporta aproximadamente la mitad. Mejor en copos, gachas o tortitas caseras sin azúcar que en galletas o barritas «de avena» con azúcar añadido.",
+    estudios: [
+      {
+        "pmid": "25411276",
+        "titulo": "Cholesterol-lowering effects of oat β-glucan: a meta-analysis of randomized controlled trials.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2014",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25411276/"
+      },
+      {
+        "pmid": "27724985",
+        "titulo": "The effect of oat β-glucan on LDL-cholesterol, non-HDL-cholesterol and apoB for CVD risk reduction: a systematic review and meta-analysis of randomised-controlled trials.",
+        "revista": "The British journal of nutrition",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27724985/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -922,7 +1201,23 @@ const FOODS = [
     emoji: "🍅",
     rating: "D",
     kcal: 112, carbs: 27, azucares: 22, proteinas: 1.2, grasas: 0.2, grasasSat: 0, fibra: 0.4, sodio: 900,
-    motivo: "Buena parte de su peso es azúcar añadido, además de ser rico en sodio.",
+    motivo: "El kétchup comercial lleva tomate, vinagre y mucho azúcar añadido: 22 g por 100 g, casi una cuarta parte de su peso, y 900 mg de sodio. Una cucharada no es gran cosa, pero se suma con facilidad varias veces al día. Tomar más azúcares libres se asocia con ganar peso [1], y reducir la sal baja la tensión arterial [2]. Lo calificamos D: mejor tomate triturado o una salsa de tomate casera, o un kétchup sin azúcar añadido mirando también la sal.",
+    estudios: [
+      {
+        "pmid": "23321486",
+        "titulo": "Dietary sugars and body weight: systematic review and meta-analyses of randomised controlled trials and cohort studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23321486/"
+      },
+      {
+        "pmid": "23558162",
+        "titulo": "Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23558162/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Salsa de tomate casera sin azúcar añadido",
@@ -940,7 +1235,23 @@ const FOODS = [
     emoji: "🍫",
     rating: "E",
     kcal: 539, carbs: 57, azucares: 56.8, proteinas: 6, grasas: 31, grasasSat: 10.6, fibra: 3.4, sodio: 40,
-    motivo: "El azúcar es el primer ingrediente, con grasas de baja calidad y muy poco cacao real.",
+    motivo: "Las cremas de cacao y avellanas comerciales tienen el azúcar como primer ingrediente (57 g por 100 g, más de la mitad del peso), seguido de aceite, a menudo de palma, y poco cacao y avellana. El aceite de palma, rico en grasa saturada, sube el colesterol LDL frente a otros aceites vegetales [1], y tomar más azúcares libres se asocia con ganar peso [2]. La calificamos E: como alternativa, crema de cacahuete o de avellana 100 % natural con un poco de cacao puro.",
+    estudios: [
+      {
+        "pmid": "25995283",
+        "titulo": "Palm Oil Consumption Increases LDL Cholesterol Compared with Vegetable Oils Low in Saturated Fat in a Meta-Analysis of Clinical Trials.",
+        "revista": "The Journal of nutrition",
+        "anio": "2015",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/25995283/"
+      },
+      {
+        "pmid": "23321486",
+        "titulo": "Dietary sugars and body weight: systematic review and meta-analyses of randomised controlled trials and cohort studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23321486/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Crema de cacahuete 100% natural",
@@ -958,7 +1269,23 @@ const FOODS = [
     emoji: "🥜",
     rating: "C",
     kcal: 607, carbs: 19, azucares: 3, proteinas: 22, grasas: 52, grasasSat: 8, fibra: 6, sodio: 500,
-    motivo: "La fritura y la sal añaden calorías y sodio innecesarios a un alimento que ya es saludable en su versión natural.",
+    motivo: "Los frutos secos son de los alimentos con mejor evidencia: un puñado al día se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [1]. Pero fritos y salados pierden parte de esa ventaja: la fritura añade aceite y calorías, y la sal suma sodio (500 mg por 100 g), y reducir la sal baja la tensión arterial [2]. Los calificamos C: elige frutos secos naturales o tostados sin sal; si te gustan salados, mézclalos con otros al natural.",
+    estudios: [
+      {
+        "pmid": "27916000",
+        "titulo": "Nut consumption and risk of cardiovascular disease, total cancer, all-cause and cause-specific mortality: a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "BMC medicine",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27916000/"
+      },
+      {
+        "pmid": "23558162",
+        "titulo": "Effect of longer term modest salt reduction on blood pressure: Cochrane systematic review and meta-analysis of randomised trials.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23558162/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Frutos secos crudos o tostados sin sal",
@@ -976,7 +1303,23 @@ const FOODS = [
     emoji: "🍨",
     rating: "D",
     kcal: 207, carbs: 24, azucares: 21, proteinas: 3.5, grasas: 11, grasasSat: 7, fibra: 0.7, sodio: 80,
-    motivo: "Combinación de azúcar y grasa saturada en un formato muy fácil de comer en exceso.",
+    motivo: "El helado de crema combina azúcar añadido (21 g por 100 g) y grasa láctea, sobre todo saturada, con unas 207 kcal por 100 g, y la mayoría de los industriales son ultraprocesados. El consumo elevado de ultraprocesados se asocia con más mortalidad cardiovascular, diabetes tipo 2 y otros problemas de salud [1], y reducir la grasa saturada de la dieta disminuye los eventos cardiovasculares [2]. Lo calificamos D: una bola de vez en cuando no es un problema; como hábito, mejor yogur natural con fruta o un sorbete de fruta casero.",
+    estudios: [
+      {
+        "pmid": "38418082",
+        "titulo": "Ultra-processed food exposure and adverse health outcomes: umbrella review of epidemiological meta-analyses.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38418082/"
+      },
+      {
+        "pmid": "32428300",
+        "titulo": "Reduction in saturated fat intake for cardiovascular disease.",
+        "revista": "The Cochrane database of systematic reviews",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32428300/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Yogur griego helado con fruta congelada",
@@ -994,7 +1337,23 @@ const FOODS = [
     emoji: "🌾",
     rating: "C",
     kcal: 364, carbs: 76, azucares: 0.3, proteinas: 10, grasas: 1, grasasSat: 0.2, fibra: 2.7, sodio: 2,
-    motivo: "Al refinarse pierde la mayor parte de la fibra y los micronutrientes del grano original.",
+    motivo: "La harina de trigo blanca se obtiene solo del interior del grano, sin el salvado ni el germen, así que pierde la mayor parte de la fibra, los minerales y las vitaminas del grupo B. El consumo de cereales integrales se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [1] y con menos diabetes tipo 2, mientras que el de cereales refinados no muestra esa protección [2]. La calificamos C: para cocinar y hornear, la harina integral o las mezclas con harina de avena o de garbanzo aportan más fibra.",
+    estudios: [
+      {
+        "pmid": "27301975",
+        "titulo": "Whole grain consumption and risk of cardiovascular disease, cancer, and all cause and cause specific mortality: systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27301975/"
+      },
+      {
+        "pmid": "24158434",
+        "titulo": "Whole grain and refined grain consumption and the risk of type 2 diabetes: a systematic review and dose-response meta-analysis of cohort studies.",
+        "revista": "European journal of epidemiology",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/24158434/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Harina integral",
@@ -1012,7 +1371,23 @@ const FOODS = [
     emoji: "🍓",
     rating: "D",
     kcal: 278, carbs: 69, azucares: 65, proteinas: 0.4, grasas: 0.1, grasasSat: 0, fibra: 1, sodio: 20,
-    motivo: "Gran parte del peso es azúcar añadido, muy por encima del que tendría la fruta original.",
+    motivo: "La mermelada convencional tiene alrededor de un 65 % de azúcar, muchísimo más que la fruta de la que procede, y pierde parte de la vitamina C al cocerse. Tomar más azúcares libres se asocia con ganar peso [1], y el azúcar favorece la caries, sobre todo cuando se toma antes de dormir en los niños [2]. La calificamos D: una cucharada de vez en cuando no es un problema, pero para el día a día es mejor fruta aplastada, compota sin azúcar o crema de frutos secos natural.",
+    estudios: [
+      {
+        "pmid": "23321486",
+        "titulo": "Dietary sugars and body weight: systematic review and meta-analyses of randomised controlled trials and cohort studies.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23321486/"
+      },
+      {
+        "pmid": "30931774",
+        "titulo": "Free Sugars Consumption around Bedtime and Dental Caries in Children: A Systematic Review.",
+        "revista": "JDR clinical and translational research",
+        "anio": "2018",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30931774/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Mermelada 100% fruta sin azúcar añadido",
@@ -1030,7 +1405,30 @@ const FOODS = [
     emoji: "🐟",
     rating: "A",
     kcal: 208, carbs: 0, azucares: 0, proteinas: 20, grasas: 13, grasasSat: 3.1, fibra: 0, sodio: 59,
-    motivo: "Excelente fuente de proteína y de ácidos grasos omega-3 con propiedades antiinflamatorias.",
+    motivo: "El salmón es un pescado azul: 20 g de proteína por 100 g y una de las mejores fuentes de omega-3 de cadena larga (EPA y DHA), además de vitamina D. Comer pescado se asocia con mejor salud en numerosos estudios observacionales [1], y un metaanálisis reciente indica que ese beneficio viene sobre todo del pescado azul: se asoció con menos enfermedad coronaria y menor mortalidad, algo que no se vio con el pescado blanco [2]. Los suplementos de aceite de pescado, en cambio, solo tienen una recomendación razonable en algunas personas con enfermedad coronaria [3]: para el resto, mejor el pescado en el plato. Al horno, a la plancha o en papillote, una o dos veces por semana.",
+    estudios: [
+      {
+        "pmid": "35758202",
+        "titulo": "Fish and human health: an umbrella review of observational studies.",
+        "revista": "International journal of food sciences and nutrition",
+        "anio": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35758202/"
+      },
+      {
+        "pmid": "35108375",
+        "titulo": "Relations between the Consumption of Fatty or Lean Fish and Risk of Cardiovascular Disease and All-Cause Mortality: A Systematic Review and Meta-Analysis.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35108375/"
+      },
+      {
+        "pmid": "28289069",
+        "titulo": "Omega-3 Polyunsaturated Fatty Acid (Fish Oil) Supplementation and the Prevention of Clinical Cardiovascular Disease: A Science Advisory From the American Heart Association.",
+        "revista": "Circulation",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28289069/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1041,7 +1439,23 @@ const FOODS = [
     emoji: "🥑",
     rating: "A",
     kcal: 160, carbs: 8.5, azucares: 0.7, proteinas: 2, grasas: 15, grasasSat: 2.1, fibra: 6.7, sodio: 7,
-    motivo: "Grasa mayoritariamente monoinsaturada acompañada de mucha fibra y potasio.",
+    motivo: "El aguacate es una fruta grasa, pero la mayor parte de su grasa es monoinsaturada, como la del aceite de oliva, y viene acompañada de mucha fibra (6,7 g por 100 g), potasio, folato, vitamina E y luteína [1]. En los ensayos clínicos, comer aguacate de forma habitual bajó ligeramente el colesterol total, con una bajada del LDL en las personas con colesterol alto, y no hizo ganar peso [2]. Es calórico (160 kcal por 100 g), así que la ración razonable es medio aguacate. Lo calificamos A: una grasa saludable que mejora el plato cuando sustituye a la mantequilla, los embutidos o las salsas.",
+    estudios: [
+      {
+        "pmid": "23638933",
+        "titulo": "Hass avocado composition and potential health effects.",
+        "revista": "Critical reviews in food science and nutrition",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23638933/"
+      },
+      {
+        "pmid": "36565850",
+        "titulo": "Avocado Consumption and Cardiometabolic Health: A Systematic Review and Meta-Analysis.",
+        "revista": "Journal of the Academy of Nutrition and Dietetics",
+        "anio": "2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36565850/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1052,7 +1466,23 @@ const FOODS = [
     emoji: "⚡",
     rating: "E",
     kcal: 45, carbs: 11, azucares: 11, proteinas: 0.4, grasas: 0, grasasSat: 0, fibra: 0, sodio: 20,
-    motivo: "Azúcar rápido combinado con altas dosis de cafeína y otros estimulantes.",
+    motivo: "Las bebidas energéticas combinan mucho azúcar (11 g por 100 ml, unos 27 g en una lata de 250 ml) con dosis altas de cafeína y otros estimulantes. En niños, adolescentes y jóvenes se han descrito efectos adversos graves, sobre todo en quienes tienen problemas cardiacos, convulsiones o diabetes [1], y su consumo se asocia con insomnio, nerviosismo, temblores y molestias digestivas, más aún mezcladas con alcohol [2]. Las calificamos E: no son recomendables para menores ni para el día a día, y nunca con alcohol.",
+    estudios: [
+      {
+        "pmid": "21321035",
+        "titulo": "Health effects of energy drinks on children, adolescents, and young adults.",
+        "revista": "Pediatrics",
+        "anio": "2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/21321035/"
+      },
+      {
+        "pmid": "33211984",
+        "titulo": "Energy Drinks and Their Adverse Health Effects: A Systematic Review and Meta-analysis.",
+        "revista": "Sports health",
+        "anio": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33211984/"
+      }
+    ],
     sustitutos: [
       {
         nombre: "Café solo o té verde",
@@ -1081,7 +1511,23 @@ const FOODS = [
     emoji: "🫐",
     rating: "A",
     kcal: 57, carbs: 14.5, azucares: 10, proteinas: 0.7, grasas: 0.3, grasasSat: 0.03, fibra: 2.4, sodio: 1,
-    motivo: "Una de las frutas con mayor densidad de antocianinas, los polifenoles responsables de su color y de buena parte de su capacidad antioxidante, asociada a beneficios cardiovasculares y cognitivos. Su azúcar es propio de la fruta, no añadido, y viene acompañado de fibra que ayuda a moderar su absorción.",
+    motivo: "Los arándanos son de las frutas más ricas en antocianinas, los polifenoles que les dan el color, y se estudian por sus efectos en la salud cardiovascular y cognitiva [1]. En un ensayo de seis meses con personas con síndrome metabólico, una taza diaria de arándanos mejoró la función vascular y el perfil de lípidos [2]. Su azúcar es el propio de la fruta y viene con fibra. Los calificamos A: frescos o congelados, en el desayuno o como tentempié.",
+    estudios: [
+      {
+        "pmid": "31329250",
+        "titulo": "Recent Research on the Health Benefits of Blueberries and Their Anthocyanins.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31329250/"
+      },
+      {
+        "pmid": "31136659",
+        "titulo": "Blueberries improve biomarkers of cardiometabolic function in participants with metabolic syndrome-results from a 6-month, double-blind, randomized controlled trial.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31136659/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1092,7 +1538,23 @@ const FOODS = [
     emoji: "🍓",
     rating: "A",
     kcal: 32, carbs: 7.7, azucares: 4.9, proteinas: 0.7, grasas: 0.3, grasasSat: 0.02, fibra: 2, sodio: 1,
-    motivo: "Muy baja en calorías y azúcar para tratarse de una fruta, con un aporte destacado de vitamina C y polifenoles antioxidantes. Su dulzor natural, junto a la fibra que aporta, la convierte en una alternativa excelente a postres y toppings con azúcar añadido.",
+    motivo: "Las fresas tienen muy pocas calorías (32 kcal por 100 g) y poco azúcar para ser fruta, con mucha vitamina C, folato y polifenoles como las antocianinas [1]. Comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. Las calificamos A: frescas, con yogur natural o en batidos caseros, son una alternativa excelente a los postres con azúcar añadido.",
+    estudios: [
+      {
+        "pmid": "22153122",
+        "titulo": "The strawberry: composition, nutritional quality, and impact on human health.",
+        "revista": "Nutrition (Burbank, Los Angeles County, Calif.)",
+        "anio": "2012",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22153122/"
+      },
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1103,7 +1565,23 @@ const FOODS = [
     emoji: "🍒",
     rating: "A",
     kcal: 52, carbs: 11.9, azucares: 4.4, proteinas: 1.2, grasas: 0.7, grasasSat: 0.02, fibra: 6.5, sodio: 1,
-    motivo: "Destaca por su altísimo contenido en fibra para ser una fruta (6.5 g/100 g), muy por encima de otros frutos rojos, lo que modera aún más la absorción de su ya bajo contenido en azúcar. Aporta también vitamina C y antioxidantes de la familia de los elagitaninos.",
+    motivo: "Las frambuesas son una de las frutas con más fibra (6,5 g por 100 g) y menos azúcar, con vitamina C y polifenoles como los elagitaninos y las antocianinas, que se estudian por su posible efecto cardiometabólico, sobre todo en laboratorio [1]. Comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. Las calificamos A: frescas o congeladas, en el yogur, la avena o tal cual.",
+    estudios: [
+      {
+        "pmid": "26773014",
+        "titulo": "Red Raspberries and Their Bioactive Polyphenols: Cardiometabolic and Neuronal Health Links.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26773014/"
+      },
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1125,7 +1603,23 @@ const FOODS = [
     emoji: "🥬",
     rating: "A",
     kcal: 15, carbs: 2.9, azucares: 1.2, proteinas: 1.4, grasas: 0.2, grasasSat: 0.03, fibra: 1.3, sodio: 8,
-    motivo: "Prácticamente solo agua y fibra, con muy pocas calorías: aporta volumen y textura crujiente sin apenas impacto calórico. Suma también folato y vitamina K.",
+    motivo: "La lechuga es casi toda agua (15 kcal por 100 g), con fibra, folato, vitamina K y polifenoles que abundan más en las variedades de hoja oscura o roja [1]. Aporta volumen y frescor al plato sin apenas calorías; lo que más suma en una ensalada es el aliño. Comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. La calificamos A.",
+    estudios: [
+      {
+        "pmid": "35740055",
+        "titulo": "Phytochemicals, Nutrition, Metabolism, Bioavailability, and Health Benefits in Lettuce-A Comprehensive Review.",
+        "revista": "Antioxidants (Basel, Switzerland)",
+        "anio": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35740055/"
+      },
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1147,7 +1641,23 @@ const FOODS = [
     emoji: "🫛",
     rating: "A",
     kcal: 121, carbs: 10, azucares: 2.2, proteinas: 12, grasas: 5, grasasSat: 0.6, fibra: 5, sodio: 6,
-    motivo: "Legumbre inmadura muy rica en proteína vegetal completa para tratarse de una verdura, además de fibra y ácido fólico. Su perfil de grasas es mayoritariamente insaturado.",
+    motivo: "El edamame son vainas de soja verde: una legumbre con 12 g de proteína y 5 g de fibra por 100 g, folato y grasas mayoritariamente insaturadas. La proteína de soja baja el colesterol LDL alrededor de un 3-4 % en los ensayos [1], y el consumo de soja y derivados se asocia con menor mortalidad por cáncer y por enfermedad cardiovascular [2]. Cocido al vapor o hervido con una pizca de sal, es un buen aperitivo o guarnición rica en proteína vegetal.",
+    estudios: [
+      {
+        "pmid": "31006811",
+        "titulo": "A Meta-Analysis of 46 Studies Identified by the FDA Demonstrates that Soy Protein Decreases Circulating LDL and Total Cholesterol Concentrations in Adults.",
+        "revista": "The Journal of nutrition",
+        "anio": "2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31006811/"
+      },
+      {
+        "pmid": "31278047",
+        "titulo": "Soy, Soy Isoflavones, and Protein Intake in Relation to Mortality from All Causes, Cancers, and Cardiovascular Diseases: A Systematic Review and Dose-Response Meta-Analysis of Prospective Cohort Studies.",
+        "revista": "Journal of the Academy of Nutrition and Dietetics",
+        "anio": "2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31278047/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1158,7 +1668,16 @@ const FOODS = [
     emoji: "🥒",
     rating: "A",
     kcal: 15, carbs: 3.6, azucares: 1.7, proteinas: 0.7, grasas: 0.1, grasasSat: 0.02, fibra: 0.5, sodio: 2,
-    motivo: "Prácticamente solo agua, con muy pocas calorías y carbohidratos: aporta frescura y volumen sin apenas impacto calórico. Contiene también pequeñas cantidades de vitamina K.",
+    motivo: "El pepino es casi todo agua, con solo 15 kcal por 100 g, y aporta algo de vitamina K, potasio y compuestos fenólicos y cucurbitacinas que se estudian sobre todo en laboratorio [1]. Su valor está en hidratar y dar volumen y frescor a ensaladas, gazpachos o tentempiés sin apenas calorías. Lo calificamos A: mejor con piel, bien lavado, que es donde está la mayor parte de la fibra.",
+    estudios: [
+      {
+        "pmid": "23098877",
+        "titulo": "Phytochemical and therapeutic potential of cucumber.",
+        "revista": "Fitoterapia",
+        "anio": "2013",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23098877/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1180,7 +1699,16 @@ const FOODS = [
     emoji: "🍵",
     rating: "A",
     kcal: 324, carbs: 39, azucares: 0, proteinas: 30, grasas: 5, grasasSat: 1, fibra: 38, sodio: 6,
-    motivo: "Al tomarse la hoja de té entera molida, el matcha concentra mucha más cafeína y antioxidantes (catequinas, especialmente EGCG) que un té verde infusionado normal. Se usa en cantidades muy pequeñas (1-2 g por taza), así que su aporte calórico real en la bebida es mínimo.",
+    motivo: "El matcha es hoja de té verde molida: al tomarse la hoja entera, concentra más cafeína y catequinas (sobre todo EGCG) que un té verde infusionado, compuestos con capacidad antioxidante y antiinflamatoria que se estudian por sus efectos en la salud y la función cognitiva [1]. Se usa en cantidades muy pequeñas (1-2 g por taza), así que aporta muy pocas calorías. Lo calificamos A, pero mira la cafeína si eres sensible a ella o estás embarazada, y desconfía de los «matcha latte» con azúcar añadido.",
+    estudios: [
+      {
+        "pmid": "33375458",
+        "titulo": "Health Benefits and Chemical Composition of Matcha Green Tea: A Review.",
+        "revista": "Molecules (Basel, Switzerland)",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33375458/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1191,7 +1719,23 @@ const FOODS = [
     emoji: "🥜",
     rating: "A",
     kcal: 560, carbs: 28, azucares: 7.7, proteinas: 20, grasas: 45, grasasSat: 5.4, fibra: 10, sodio: 1,
-    motivo: "Fruto seco con un perfil graso mayoritariamente insaturado, buena fuente de proteína vegetal y fibra, y uno de los frutos secos con más potasio y luteína (un antioxidante). Como cualquier fruto seco, es denso en calorías, así que conviene medir la ración.",
+    motivo: "Los pistachos aportan grasas mayoritariamente insaturadas, 20 g de proteína y 10 g de fibra por 100 g, potasio y luteína. Un metaanálisis de ensayos clínicos concluye que comerlos mejora algunos factores de riesgo cardiometabólico [1], y en general un puñado diario de frutos secos se asocia con menos enfermedad cardiovascular y mortalidad [2]. Son calóricos (560 kcal por 100 g), así que la ración es un puñado (unos 30 g), mejor sin sal.",
+    estudios: [
+      {
+        "pmid": "32951758",
+        "titulo": "Pistachios and cardiometabolic risk factors: A systematic review and meta-analysis of randomized controlled clinical trials.",
+        "revista": "Complementary therapies in medicine",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32951758/"
+      },
+      {
+        "pmid": "27916000",
+        "titulo": "Nut consumption and risk of cardiovascular disease, total cancer, all-cause and cause-specific mortality: a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "BMC medicine",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27916000/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1224,7 +1768,16 @@ const FOODS = [
     emoji: "🍋",
     rating: "A",
     kcal: 30, carbs: 10.5, azucares: 1.7, proteinas: 0.7, grasas: 0.2, grasasSat: 0.02, fibra: 2.8, sodio: 2,
-    motivo: "Muy baja en calorías, aporta un aporte notable de vitamina C y compuestos ácidos que realzan el sabor de un plato sin necesidad de añadir sal ni azúcar.",
+    motivo: "La lima, como el resto de cítricos, apenas aporta calorías y tiene vitamina C, flavonoides y limonoides, compuestos que se estudian por sus efectos antioxidantes y cardiometabólicos [1]. En la cocina da acidez y aroma a pescados, ensaladas o guacamole sin necesidad de añadir sal ni azúcar. La calificamos A.",
+    estudios: [
+      {
+        "pmid": "35204122",
+        "titulo": "Bioactive Compounds of Citrus Fruits: A Review of Composition and Health Benefits of Carotenoids, Flavonoids, Limonoids, and Terpenes.",
+        "revista": "Antioxidants (Basel, Switzerland)",
+        "anio": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35204122/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1279,7 +1832,16 @@ const FOODS = [
     emoji: "🌶️",
     rating: "A",
     kcal: 251, carbs: 64, azucares: 0.6, proteinas: 10, grasas: 3.3, grasasSat: 1.4, fibra: 25, sodio: 20,
-    motivo: "Aporta piperina, un compuesto que potencia notablemente la absorción de la curcumina de la cúrcuma y de otros compuestos bioactivos. Se usa en cantidades tan pequeñas que su aporte nutricional real es insignificante frente a su función de realzar sabor y absorción de otros ingredientes.",
+    motivo: "La pimienta negra aporta piperina, un compuesto que en un estudio clásico multiplicó la absorción de la curcumina de la cúrcuma cuando se tomaron juntas [1]. Se usa en cantidades tan pequeñas que su aporte nutricional real es insignificante: su papel es dar sabor y, de paso, ayudar a absorber otros compuestos. La calificamos A.",
+    estudios: [
+      {
+        "pmid": "9619120",
+        "titulo": "Influence of piperine on the pharmacokinetics of curcumin in animals and human volunteers.",
+        "revista": "Planta medica",
+        "anio": "1998",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/9619120/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1290,7 +1852,23 @@ const FOODS = [
     emoji: "🌰",
     rating: "B",
     kcal: 595, carbs: 18, azucares: 0.5, proteinas: 17, grasas: 54, grasasSat: 7.5, fibra: 9.3, sodio: 115,
-    motivo: "Al ser semillas de sésamo molidas sin nada añadido, aporta grasas mayoritariamente insaturadas, proteína vegetal y minerales como calcio y hierro. Es denso en calorías como cualquier fruto seco o semilla en pasta, así que conviene medir la cantidad.",
+    motivo: "El tahini es sésamo molido, sin más: grasas mayoritariamente insaturadas, 17 g de proteína por 100 g, fibra, calcio, hierro y lignanos como la sesamina [1]. En los ensayos, el sésamo redujo los triglicéridos, pero no hay pruebas suficientes de que baje el colesterol [2]. Es muy calórico (595 kcal por 100 g), así que conviene medirlo: una cucharada basta para un hummus o un aliño. Lo calificamos B.",
+    estudios: [
+      {
+        "pmid": "36235731",
+        "titulo": "Sesame (Sesamum indicum L.): A Comprehensive Review of Nutritional Value, Phytochemical Composition, Health Benefits, Development of Food, and Industrial Applications.",
+        "revista": "Nutrients",
+        "anio": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36235731/"
+      },
+      {
+        "pmid": "26758593",
+        "titulo": "Sesame fractions and lipid profiles: a systematic review and meta-analysis of controlled trials.",
+        "revista": "The British journal of nutrition",
+        "anio": "2016",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26758593/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1301,7 +1879,23 @@ const FOODS = [
     emoji: "🍋",
     rating: "A",
     kcal: 29, carbs: 9.3, azucares: 2.5, proteinas: 1.1, grasas: 0.3, grasasSat: 0.03, fibra: 2.8, sodio: 2,
-    motivo: "Muy bajo en calorías, con un aporte notable de vitamina C. Su acidez realza el sabor de un plato sin necesidad de añadir sal.",
+    motivo: "El limón apenas aporta calorías y tiene vitamina C y compuestos como los flavonoides, los carotenoides y los limonoides, que se estudian por sus efectos antioxidantes y cardiometabólicos [1]. Su principal ventaja en la cocina es dar sabor y acidez a ensaladas, pescados o verduras sin necesidad de añadir sal ni azúcar. Comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. Lo calificamos A.",
+    estudios: [
+      {
+        "pmid": "35204122",
+        "titulo": "Bioactive Compounds of Citrus Fruits: A Review of Composition and Health Benefits of Carotenoids, Flavonoids, Limonoids, and Terpenes.",
+        "revista": "Antioxidants (Basel, Switzerland)",
+        "anio": "2022",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35204122/"
+      },
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1345,7 +1939,23 @@ const FOODS = [
     emoji: "🫘",
     rating: "A",
     kcal: 337, carbs: 30, azucares: 8, proteinas: 52, grasas: 1, grasasSat: 0.1, fibra: 18, sodio: 8,
-    motivo: "Se obtiene de la harina de soja desgrasada, así que concentra muchísima proteína vegetal completa y fibra con muy poca grasa. Se vende deshidratada y se rehidrata en agua o caldo antes de cocinarla, absorbiendo el sabor del plato al que se añade.",
+    motivo: "La soja texturizada se obtiene de la harina de soja desgrasada: 52 g de proteína y 18 g de fibra por 100 g en seco, con muy poca grasa. Se rehidrata en agua o caldo, donde absorbe varias veces su peso, así que un puñado en seco da para un plato de «picada» vegetal. La proteína de soja baja el colesterol LDL alrededor de un 3-4 % en ensayos controlados [1], y otros componentes de la soja, como la fibra o las isoflavonas, podrían mejorar otros marcadores cardiovasculares [2]. Útil para sustituir la carne picada en boloñesas, tacos o rellenos.",
+    estudios: [
+      {
+        "pmid": "31006811",
+        "titulo": "A Meta-Analysis of 46 Studies Identified by the FDA Demonstrates that Soy Protein Decreases Circulating LDL and Total Cholesterol Concentrations in Adults.",
+        "revista": "The Journal of nutrition",
+        "anio": "2019",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31006811/"
+      },
+      {
+        "pmid": "28338639",
+        "titulo": "Beyond the Cholesterol-Lowering Effect of Soy Protein: A Review of the Effects of Dietary Soy and Its Constituents on Risk Factors for Cardiovascular Disease.",
+        "revista": "Nutrients",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338639/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1378,7 +1988,16 @@ const FOODS = [
     emoji: "🍄",
     rating: "A",
     kcal: 22, carbs: 3.3, azucares: 2, proteinas: 3.1, grasas: 0.3, grasasSat: 0.05, fibra: 1, sodio: 5,
-    motivo: "Muy bajas en calorías, con un perfil de aminoácidos poco habitual entre las verduras y compuestos como los betaglucanos, con posible efecto beneficioso sobre el sistema inmunitario. Aportan también vitaminas del grupo B y minerales como el selenio.",
+    motivo: "Las setas tienen muy pocas calorías (22 kcal por 100 g), algo de proteína, fibra (incluidos betaglucanos), vitaminas del grupo B y minerales como el selenio y el potasio, además de compuestos bioactivos que se estudian por sus posibles efectos sobre la inmunidad y el metabolismo [1]. En la cocina dan mucho sabor a guisos, arroces y salteados con muy poca grasa. Las calificamos A. Solo setas compradas o identificadas por expertos: algunas silvestres son tóxicas.",
+    estudios: [
+      {
+        "pmid": "34945547",
+        "titulo": "Edible Mushrooms: A Comprehensive Review on Bioactive Compounds with Health Benefits and Processing Aspects.",
+        "revista": "Foods (Basel, Switzerland)",
+        "anio": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34945547/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1389,7 +2008,23 @@ const FOODS = [
     emoji: "🥬",
     rating: "A",
     kcal: 23, carbs: 3.6, azucares: 0.4, proteinas: 2.9, grasas: 0.4, grasasSat: 0.06, fibra: 2.2, sodio: 79,
-    motivo: "Verdura de hoja verde muy densa en nutrientes para su escaso aporte calórico: hierro, folato y vitaminas A y K en cantidades destacables, además de luteína, un antioxidante relacionado con la salud ocular.",
+    motivo: "Las espinacas tienen muy pocas calorías (23 kcal por 100 g) y mucho folato, vitaminas A y K, luteína y nitratos. Las verduras de hoja son ricas en nitratos, que en ensayos clínicos (con zumo de remolacha) bajaron la tensión arterial [1], y comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. Aunque tienen hierro, es de origen vegetal y se absorbe peor que el de la carne: acompañarlas de vitamina C (limón, pimiento) ayuda. Las calificamos A.",
+    estudios: [
+      {
+        "pmid": "18250365",
+        "titulo": "Acute blood pressure lowering, vasoprotective, and antiplatelet properties of dietary nitrate via bioconversion to nitrite.",
+        "revista": "Hypertension (Dallas, Tex. : 1979)",
+        "anio": "2008",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18250365/"
+      },
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1422,7 +2057,23 @@ const FOODS = [
     emoji: "🍎",
     rating: "A",
     kcal: 52, carbs: 13.8, azucares: 10.4, proteinas: 0.3, grasas: 0.2, grasasSat: 0.03, fibra: 2.4, sodio: 1,
-    motivo: "Fruta con un contenido notable de fibra soluble (pectina), que ayuda a moderar la absorción de su propio azúcar. Su piel concentra buena parte de los polifenoles antioxidantes, así que conviene comerla sin pelar cuando sea posible.",
+    motivo: "La manzana aporta fibra, en buena parte soluble (pectina), y polifenoles que se concentran en la piel, por lo que conviene comerla sin pelar [1]. En un ensayo, comer dos manzanas al día bajó el colesterol y mejoró marcadores cardiometabólicos en personas con el colesterol algo alto [2]. Con 52 kcal por 100 g, una pieza mediana es un tentempié saciante. La calificamos A: mejor entera que en zumo, que pierde la fibra.",
+    estudios: [
+      {
+        "pmid": "22332082",
+        "titulo": "A comprehensive review of apples and apple components and their relationship to human health.",
+        "revista": "Advances in nutrition (Bethesda, Md.)",
+        "anio": "2011",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22332082/"
+      },
+      {
+        "pmid": "31840162",
+        "titulo": "Two apples a day lower serum cholesterol and improve cardiometabolic biomarkers in mildly hypercholesterolemic adults: a randomized, controlled, crossover trial.",
+        "revista": "The American journal of clinical nutrition",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31840162/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1433,7 +2084,23 @@ const FOODS = [
     emoji: "🥭",
     rating: "A",
     kcal: 60, carbs: 15, azucares: 13.7, proteinas: 0.8, grasas: 0.4, grasasSat: 0.1, fibra: 1.6, sodio: 1,
-    motivo: "Fruta con un aporte destacable de vitamina C y betacarotenos (precursores de vitamina A), además de polifenoles antioxidantes. Su azúcar es propio de la fruta, no añadido.",
+    motivo: "El mango aporta vitamina C, carotenoides (precursores de la vitamina A) y polifenoles como la mangiferina [1]. Tiene algo más de azúcar que otras frutas (13,7 g por 100 g), pero es el propio de la fruta y viene con fibra y agua. Comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [2]. Lo calificamos A: mejor entero o troceado que en zumo o en almíbar.",
+    estudios: [
+      {
+        "pmid": "33467139",
+        "titulo": "Nutritional Composition and Bioactive Compounds in Three Different Parts of Mango Fruit.",
+        "revista": "International journal of environmental research and public health",
+        "anio": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33467139/"
+      },
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1444,7 +2111,23 @@ const FOODS = [
     emoji: "🍍",
     rating: "A",
     kcal: 50, carbs: 13.1, azucares: 9.9, proteinas: 0.5, grasas: 0.1, grasasSat: 0.01, fibra: 1.4, sodio: 1,
-    motivo: "Rica en vitamina C y en bromelina, una enzima con posibles propiedades antiinflamatorias y digestivas. Baja en calorías para su dulzor característico.",
+    motivo: "La piña aporta vitamina C, manganeso y bromelina, con solo 50 kcal por 100 g [1]. La bromelina es una mezcla de enzimas que se estudia por sus posibles efectos antiinflamatorios, aunque esos efectos se han visto con extractos concentrados, no comiendo la fruta [2]. La calificamos A: natural, mejor que en almíbar (con azúcar añadido) o en zumo.",
+    estudios: [
+      {
+        "pmid": "33233252",
+        "titulo": "Pineapple (Ananas comosus): A comprehensive review of nutritional values, volatile compounds, health benefits, and potential food products.",
+        "revista": "Food research international (Ottawa, Ont.)",
+        "anio": "2020",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33233252/"
+      },
+      {
+        "pmid": "34681298",
+        "titulo": "Bromelain, a Group of Pineapple Proteolytic Complex Enzymes (Ananas comosus) and Their Possible Therapeutic and Clinical Effects. A Summary.",
+        "revista": "Foods (Basel, Switzerland)",
+        "anio": "2021",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34681298/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1455,7 +2138,16 @@ const FOODS = [
     emoji: "🍈",
     rating: "A",
     kcal: 43, carbs: 10.8, azucares: 7.8, proteinas: 0.5, grasas: 0.3, grasasSat: 0.1, fibra: 1.7, sodio: 8,
-    motivo: "Muy rica en vitamina C y betacarotenos, y contiene papaína, una enzima digestiva característica de esta fruta. Baja en calorías y muy jugosa.",
+    motivo: "La papaya tiene pocas calorías (43 kcal por 100 g) y mucha vitamina C, además de betacarotenos y papaína, una enzima que ayuda a digerir las proteínas. Comer más fruta y verdura se asocia con menos enfermedad cardiovascular, cáncer y mortalidad [1]. La calificamos A: fresca, sola o con yogur natural; en almíbar o deshidratada con azúcar pierde buena parte de su ventaja.",
+    estudios: [
+      {
+        "pmid": "28338764",
+        "titulo": "Fruit and vegetable intake and the risk of cardiovascular disease, total cancer and all-cause mortality-a systematic review and dose-response meta-analysis of prospective studies.",
+        "revista": "International journal of epidemiology",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28338764/"
+      }
+    ],
     sustitutos: []
   },
   {
@@ -1466,7 +2158,16 @@ const FOODS = [
     emoji: "☕",
     rating: "A",
     kcal: 1, carbs: 0, azucares: 0, proteinas: 0.1, grasas: 0, grasasSat: 0, fibra: 0, sodio: 2,
-    motivo: "Prácticamente sin calorías ni macronutrientes relevantes. Sin azúcar añadido, aporta antioxidantes (ácido clorogénico) y cafeína, asociada en dosis moderadas a beneficios cognitivos y metabólicos.",
+    motivo: "El café solo apenas tiene calorías y aporta cafeína y polifenoles como los ácidos clorogénicos. La revisión paraguas más amplia, con más de 200 metaanálisis, encontró que el café se asocia más a beneficios que a perjuicios, con el mayor descenso de riesgo hacia 3-4 tazas al día, incluida menor mortalidad y menos enfermedad cardiovascular [1]. La excepción es el embarazo, en el que un consumo alto se asoció con bajo peso al nacer y parto prematuro [1], así que entonces conviene limitar la cafeína. Lo calificamos A, sin azúcar: el azúcar y los siropes cambian por completo su perfil.",
+    estudios: [
+      {
+        "pmid": "29167102",
+        "titulo": "Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes.",
+        "revista": "BMJ (Clinical research ed.)",
+        "anio": "2017",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29167102/"
+      }
+    ],
     sustitutos: []
   },
   {

@@ -15,6 +15,7 @@ import subprocess
 import sys
 
 from generar_recetas import (
+    href_ficha,
     SITE_URL, ROOT, DATA_JS, RECETAS_JS, MACRO_KEYS, ESCALAS, ETIQUETAS,
     es, formatear_nombre, fetch_community_foods, pct, esc, render_macro_row, slug,
     parse_recetas, render_sitemap, render_receta_teaser, render_recetas_paginadas,
@@ -221,7 +222,7 @@ def render_enlace_ficha(food):
     if not food or food.get("comunidad"):
         return ""
     return (f'<a class="btn btn-primary btn-sm btn-envolver" style="margin-top:14px" '
-            f'href="alimento-{slug(food["id"])}.html">Ver ficha de {esc(formatear_nombre(food["nombre"]))} →</a>')
+            f'href="{href_ficha(food["id"])}">Ver ficha de {esc(formatear_nombre(food["nombre"]))} →</a>')
 
 
 def render_sustituto_card(sustituto, original, recetas_relacionadas, real=None):

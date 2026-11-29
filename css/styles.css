@@ -100,15 +100,18 @@ input, select, textarea { font-family: inherit; }
 h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; color: var(--ink); }
 p { color: var(--ink-soft); line-height: 1.65; margin: 0 0 1em; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .7s ease, transform .7s ease;
+/* ---------- Reveal ---------- */
+/* Entrada suave solo con CSS: el contenido es visible aunque el JavaScript tarde o no llegue a cargar
+   (antes quedaba con opacity:0 hasta que app.js, tras descargar data.js, lo marcaba como visible). */
+@keyframes reveal-entrada {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
-.reveal.in-view {
-  opacity: 1;
-  transform: translateY(0);
+.reveal {
+  animation: reveal-entrada .6s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
 }
 
 /* ---------- Background decor ---------- */

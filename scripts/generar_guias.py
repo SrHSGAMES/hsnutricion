@@ -18,7 +18,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generar_recetas import SITE_URL, ROOT, DATA_JS, esc, slug  # noqa: E402
+from generar_recetas import href_ficha, SITE_URL, ROOT, DATA_JS, esc, slug  # noqa: E402
 from generar_sustitutos import parse_foods_full  # noqa: E402
 from guias_lib import GUIAS_DIR, leer_guias  # noqa: E402
 
@@ -105,9 +105,9 @@ def enlace_alimento(m, ctx):
     if not food:
         raise KeyError("Alimento desconocido en la guía: " + fid)
     nombre = food["nombre"]
-    if not os.path.exists(os.path.join(ROOT, f"alimento-{slug(fid)}.html")):
+    if not os.path.exists(os.path.join(ROOT, href_ficha(fid).split("#")[0])):
         raise FileNotFoundError(f"No existe la ficha de {fid}")
-    return (f'<a href="alimento-{slug(fid)}.html">{esc(nombre)}</a> '
+    return (f'<a href="{href_ficha(fid)}">{esc(nombre)}</a> '
             f'<span class="badge badge-{food["rating"]} guia-nota" title="Nota {food["rating"]}">{food["rating"]}</span>')
 
 

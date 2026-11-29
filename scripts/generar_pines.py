@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from generar_recetas import ROOT, DATA_JS, es, formatear_nombre, kcal_tarjeta, parse_recetas, slug  # noqa: E402
+from generar_recetas import href_ficha, ROOT, DATA_JS, es, formatear_nombre, kcal_tarjeta, parse_recetas, slug  # noqa: E402
 from generar_sustitutos import parse_foods_full  # noqa: E402
 from generar_tarjetas import NOTA, dibujar_emoji, fuente, partir  # noqa: E402
 import rankings_lib  # noqa: E402
@@ -482,7 +482,7 @@ def main():
         a, b = buscar(foods, ia), buscar(foods, ib)
         nombre = f"versus-{ia}-vs-{ib}"
         guardar(pin_versus(a, b, a[met], b[met], etq, uni, ORDEN_PALETAS[(i + 3) % len(ORDEN_PALETAS)], menor), nombre)
-        pagina = f"alimento-{slug(a['id'])}.html"
+        pagina = f"{href_ficha(a['id'])}"
         assert os.path.exists(os.path.join(ROOT, pagina)), pagina
         pines["versus"].append(dict(archivo=nombre, titulo=f"{formatear_nombre(a['nombre'])} o {formatear_nombre(b['nombre'])}: ¿cuál es mejor?"[:100],
                                     desc=f"{etq}: {formatear_nombre(a['nombre'])} {es(a[met])} frente a {formatear_nombre(b['nombre'])} {es(b[met])}. Compara más alimentos con nota de la A a la E en hsnutricion.com. #alimentacionsaludable #nutricion",
@@ -492,7 +492,7 @@ def main():
         f = buscar(foods, base)
         nombre = f"nota-{slug(f['id'])}"
         guardar(pin_nota(f, ORDEN_PALETAS[i % len(ORDEN_PALETAS)]), nombre)
-        pagina = f"alimento-{slug(f['id'])}.html"
+        pagina = f"{href_ficha(f['id'])}"
         assert os.path.exists(os.path.join(ROOT, pagina)), pagina
         pines["nota"].append(dict(archivo=nombre, titulo=f"¿Qué nota tiene {formatear_nombre(f['nombre']).lower()}? Nota {f['rating']}"[:100],
                                   desc=f"{formatear_nombre(f['nombre'])}: nota {f['rating']} en HSNutrición, con los estudios que lo explican. {es(f['kcal'])} kcal y {es(f['proteinas'])} g de proteína por 100 g. #nutricion #alimentacionsaludable",

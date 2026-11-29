@@ -46,6 +46,66 @@
       "source": "/sustituto-bebida-de-avena.html",
       "destination": "/alimento-bebida-de-avena.html",
       "permanent": true
+    },
+    {
+      "source": "/alimento-arroz-blanco-seco.html",
+      "destination": "/alimento-arroz-blanco.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-arroz-integral-seco.html",
+      "destination": "/alimento-arroz-integral.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-pasta-blanca-seca.html",
+      "destination": "/alimento-pasta-blanca.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-pasta-integral-seca.html",
+      "destination": "/alimento-pasta-integral.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-quinoa-seca.html",
+      "destination": "/alimento-quinoa.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-cuscus-seco.html",
+      "destination": "/alimento-cuscus.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-bulgur-seco.html",
+      "destination": "/alimento-bulgur.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-mijo-seco.html",
+      "destination": "/alimento-mijo.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-trigo-sarraceno-seco.html",
+      "destination": "/alimento-trigo-sarraceno.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-cebada-seca.html",
+      "destination": "/alimento-cebada.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-lentejas-cocidas.html",
+      "destination": "/alimento-lentejas.html",
+      "permanent": true
+    },
+    {
+      "source": "/alimento-patata-cocida.html",
+      "destination": "/alimento-patata.html",
+      "permanent": true
     }
   ]
 }

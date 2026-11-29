@@ -12,9 +12,11 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from generar_recetas import SITE_URL, ROOT, DATA_JS, LINEA_REVISION, es, esc, formatear_nombre, slug  # noqa: E402
+from generar_recetas import href_ficha, SITE_URL, ROOT, DATA_JS, LINEA_REVISION, es, esc, formatear_nombre, slug  # noqa: E402
 from generar_sustitutos import parse_foods_full  # noqa: E402
 import rankings_lib as RL  # noqa: E402
+from nombres import N  # noqa: E402
+from raciones import racion  # noqa: E402
 
 NOMBRE_METRICA = {"proteinas": "proteína", "kcal": "calorías", "fibra": "fibra", "azucares": "azúcar", "grasas": "grasa", "carbs": "carbohidratos"}
 NOTA_METRICA = {
@@ -24,6 +26,48 @@ NOTA_METRICA = {
     "azucares": "Los azúcares de la fruta entera vienen con fibra y agua, y no se consideran igual que el azúcar añadido. Esta lista solo ordena por gramos de azúcar por 100 g.",
     "grasas": "Esta lista ordena por gramos de grasa total por 100 g. Para valorar la calidad también importan la grasa saturada y el tipo de carne o de corte, que puedes ver en cada ficha.",
 }
+
+# Texto propio de cada ranking: cómo leer la lista y qué hacer con ella (sin cifras inventadas: las cifras están en la tabla).
+EDITORIAL = {
+    "alimentos-con-mas-proteinas": "Arriba mandan los alimentos secos o muy concentrados, porque por 100 g casi no llevan agua. Para el día a día fíjate también en la columna por ración y en la nota: legumbres, pescado, huevos, lácteos sin azúcar y carnes magras cubren la proteína sin el exceso de sal o de grasa saturada de los embutidos y los quesos curados. Cuánta necesitas lo explicamos en la guía de proteínas.",
+    "alimentos-con-menos-calorias": "Las primeras posiciones son casi siempre verduras y frutas con mucha agua: llenan el plato con muy pocas calorías y aportan fibra, vitaminas y minerales. No se trata de comer solo lo de arriba de la lista, sino de que estos alimentos ocupen buena parte del plato, junto con una fuente de proteína y otra de hidratos integrales.",
+    "alimentos-ricos-en-fibra": "Las semillas, legumbres secas y cereales integrales en seco encabezan la lista por 100 g, pero se comen en cantidades distintas: por eso añadimos la fibra por ración. Combinar a diario fruta entera, verdura, legumbres y cereales integrales es la forma más sencilla de sumar fibra sin depender de un solo alimento.",
+    "alimentos-vegetales-con-mas-proteinas": "La soja y sus derivados, las legumbres y algunos frutos secos y semillas son las fuentes vegetales con más proteína. Si comes poca o ninguna proteína animal, combinarlos a lo largo del día (legumbres con cereales, por ejemplo) ayuda a cubrir todos los aminoácidos esenciales.",
+    "verduras-con-mas-proteinas": "Las verduras no son una fuente importante de proteína: incluso las primeras de la lista aportan pocos gramos por plato, y las que más llevan son en realidad legumbres verdes como las habas o los guisantes. Úsalas para la fibra, las vitaminas y los minerales, y suma la proteína con legumbres, huevos, pescado, lácteos o tofu.",
+    "verduras-ricas-en-fibra": "Casi todas las verduras aportan fibra con muy pocas calorías, así que la diferencia entre la primera y la última de la lista importa menos que la cantidad total que comes. Un plato de verdura en la comida y otro en la cena, más alguna pieza de fruta, ya suman una parte importante de la fibra diaria.",
+    "verduras-con-menos-calorias": "Las hojas verdes, el pepino o el calabacín tienen tan pocas calorías que el aceite o las salsas con que se aliñan suelen aportar más que la propia verdura. Si cuentas calorías, mide el aceite: una cucharada sopera de aceite de oliva son unas 90 kcal.",
+    "frutas-ricas-en-fibra": "La fibra de la fruta está en la pulpa y, en muchas, en la piel: por eso la fruta entera es mejor que el zumo, que la pierde casi toda. Las frutas desecadas aparecen arriba por 100 g porque han perdido el agua, pero también concentran el azúcar.",
+    "frutas-con-menos-calorias": "Las frutas con más agua, como la sandía, el melón o las fresas, son las que menos calorías aportan por 100 g. Ninguna fruta entera engorda por sí sola: lo recomendable es tomar varias piezas al día, mejor enteras que en zumo.",
+    "frutas-con-menos-azucar": "El azúcar de la fruta entera viene acompañado de fibra, agua y otros nutrientes, y no se cuenta como azúcar libre o añadido. Esta lista sirve si quieres moderar los hidratos (por ejemplo, con diabetes, siempre con tu equipo sanitario), no para evitar la fruta.",
+    "frutas-con-mas-proteinas": "La fruta aporta muy poca proteína: incluso las primeras de la lista se quedan lejos de las legumbres, los lácteos o el huevo. Esta lista es útil para comparar, pero la fruta se elige por su fibra, vitaminas y antioxidantes.",
+    "carnes-con-mas-proteinas": "Muchas carnes rondan cifras parecidas de proteína; lo que más cambia entre ellas es la grasa, la sal y el procesado. Los embutidos pueden aparecer arriba por estar curados (sin agua), pero la carne procesada se asocia con más riesgo de cáncer colorrectal: mejor carnes frescas y magras, como el pollo, el pavo o el conejo.",
+    "carnes-mas-magras": "Las carnes blancas sin piel y algunos cortes de cerdo y ternera son las más magras. La forma de cocinar cuenta: a la plancha, al horno o guisadas sin mucho aceite conservan su perfil ligero. Y los embutidos, aunque algunos sean magros, siguen siendo carne procesada.",
+    "pescados-con-mas-proteinas": "Casi todos los pescados y mariscos aportan proteína de buena calidad en cantidades parecidas. Lo recomendable es alternar pescado blanco y azul a lo largo de la semana: el azul aporta además grasas omega-3.",
+    "pescados-con-menos-calorias": "Los pescados blancos y los mariscos son los que menos calorías tienen, porque casi no llevan grasa. Los pescados azules tienen más calorías por su grasa, pero es grasa insaturada y con omega-3, así que también conviene incluirlos.",
+    "frutos-secos-con-mas-proteinas": "Los frutos secos aportan proteína, pero sobre todo grasa insaturada, fibra y minerales, y mucha energía por gramo: un puñado (unos 30 g) es la ración habitual en los estudios que los asocian con mejor salud cardiovascular. Mejor naturales o tostados, sin sal ni azúcar.",
+    "frutos-secos-con-menos-calorias": "Las castañas son la excepción: casi no tienen grasa y por eso tienen muchas menos calorías que el resto. Los demás frutos secos son muy energéticos, así que lo importante es la ración (un puñado) y que sean naturales, no fritos ni salados.",
+    "legumbres-y-proteina-vegetal-con-mas-proteinas": "La soja texturizada y las legumbres en seco encabezan la lista porque se pesan sin agua: al cocinarlas, su proteína por 100 g baja porque absorben agua, aunque la del plato es la misma. Fíjate en la columna por ración para comparar lo que de verdad comes.",
+    "legumbres-y-proteina-vegetal-ricas-en-fibra": "Las legumbres son una de las mejores fuentes de fibra de la dieta. Tomarlas varias veces por semana, en guiso, en ensalada o en crema, ayuda a llegar a la fibra recomendada y aporta además proteína vegetal.",
+    "lacteos-con-mas-proteinas": "Los quesos curados encabezan la lista por 100 g, pero también llevan mucha sal y grasa saturada. Para sumar proteína a diario funcionan mejor el yogur natural o griego sin azúcar, el skyr, el queso fresco batido o el requesón, con menos sal y grasa.",
+    "lacteos-con-menos-calorias": "Las leches desnatadas y los quesos frescos batidos son los lácteos con menos calorías. Elige versiones sin azúcar añadido: un yogur de sabores puede llevar varias cucharaditas de azúcar que no lleva el natural.",
+    "cereales-con-mas-proteinas": "Los cereales en seco aparecen arriba porque se pesan sin agua. Al compararlos, recuerda que la versión integral suele aportar algo más de proteína y bastante más fibra que la refinada, con el mismo uso en la cocina.",
+    "cereales-ricos-en-fibra": "Los integrales y los cereales en seco encabezan la lista por 100 g; una vez cocinados, la fibra por 100 g baja porque absorben agua, pero la del plato es la misma. Para sumar fibra, cambia el pan, la pasta y el arroz blancos por sus versiones integrales y prueba la avena, la cebada o el trigo sarraceno.",
+}
+
+
+def con_articulo(sujeto, n):
+    """'las 40 verduras y hortalizas', 'los 50 alimentos'."""
+    fem = sujeto.split()[0].endswith("as") or sujeto.split()[0] in ("carnes", "legumbres")
+    return f'{"las" if fem else "los"} {n} {sujeto}', fem
+
+
+def por_racion(f, clave):
+    rc = racion(f)
+    if not rc:
+        return ""
+    g, medida, unidad = rc
+    v = f[clave] * g / 100
+    return f'{fmt_valor(clave, v)} <small>({esc(medida)})</small>'
 
 
 def cargar_marco():
@@ -91,40 +135,43 @@ def render_ranking(r, lista, marco, todos_rankings):
     n = len(lista)
     url = f'{SITE_URL}/{r["slug"]}.html'
     nombres = [formatear_nombre(f["nombre"]) for f in lista]
-    sig = [f"{nombres[i]} ({fmt_valor(metrica, lista[i][metrica])} {unidad})" for i in range(1, min(3, n))]
-    top = " y ".join(sig)
+    els = [N(f).el for f in lista]
     buenos = sum(1 for f in lista if f["rating"] in ("A", "B"))
     orden_txt = "de mayor a menor" if sentido_desc else "de menor a mayor"
+    grupo_n, fem = con_articulo(r["sujeto"], n)
+    ordenados = "ordenadas" if fem else "ordenados"
 
     # Los resultados que mejor funcionan en Google llevan el número delante ("Top 50 ..."), como una lista.
     titulo = f'Top {n} {r["h1"][0].lower() + r["h1"][1:]}: ranking por 100 g'
     if len(titulo) + len(" | HSNutrición") <= 70:
         titulo += " | HSNutrición"
     descripcion = (
-        f'{r["h1"]}: los {n} {r["sujeto"]} {r["grupo"]} ordenados por {nombre_m} por 100 g, de {nombres[0]} '
-        f'({fmt_valor(metrica, primero[metrica])} {unidad}) a {nombres[-1]} ({fmt_valor(metrica, ultimo[metrica])} {unidad}).'
+        f'{r["h1"]}: {grupo_n} {r["grupo"]}, {ordenados} por {nombre_m} por 100 g y por ración. '
+        f'En cabeza, {els[0]} ({fmt_valor(metrica, primero[metrica])} {unidad}).'
     )
     if len(descripcion) > 160:
-        descripcion = f'{r["h1"]}: los {n} {r["sujeto"]} {r["grupo"]} ordenados por {nombre_m} por 100 g, con su calificación nutricional.'
+        descripcion = f'{r["h1"]}: {grupo_n} {r["grupo"]}, {ordenados} por {nombre_m} por 100 g y por ración, con su nota nutricional.'
 
+    cabeza = [f"{els[i]} ({fmt_valor(metrica, lista[i][metrica])} {unidad})" for i in range(min(3, n))]
+    cabeza_txt = ", ".join(cabeza[:-1]) + " y " + cabeza[-1] if len(cabeza) > 1 else cabeza[0]
     intro = (
-        f'Estos son los {n} {r["sujeto"]} {r["grupo"]} ordenados {orden_txt} {nombre_m} por 100 g. '
-        f'{nombres[0]} encabeza la lista con {fmt_valor(metrica, primero[metrica])} {unidad}'
-        f'{", seguido de " + top if top else ""}. '
-        f'{buenos} de los {n} tienen calificación A o B en HSNutrición.'
+        f'{grupo_n[:1].upper() + grupo_n[1:]} {r["grupo"]}, {ordenados} {orden_txt} {nombre_m} por 100 g. '
+        f'En cabeza están {cabeza_txt}. '
+        f'{buenos} de {n} tienen nota A o B en HSNutrición, y la columna «por ración» te dice cuánto aporta lo que de verdad se come.'
     )
 
     extras = [k for k in ("kcal", "proteinas", "fibra", "carbs") if k != metrica][:2]
     cols = [metrica] + extras
-    cabeceras = "".join(f'<th scope="col">{RL.ETIQUETA[k]}</th>' for k in cols)
+    cabeceras = f'<th scope="col">{RL.ETIQUETA[metrica]}</th>'
+    cabeceras += f'<th scope="col">{RL.ETIQUETA[metrica].split(" (")[0]} por ración</th>'
+    cabeceras += "".join(f'<th scope="col">{RL.ETIQUETA[k]}</th>' for k in cols[1:])
     filas = []
     for i, f in enumerate(lista, 1):
-        celdas = "".join(
-            f'<td class="{"ranking-principal" if k == metrica else ""}">{fmt_valor(k, f[k])}</td>' for k in cols
-        )
+        celdas = f'<td class="ranking-principal">{fmt_valor(metrica, f[metrica])}</td><td>{por_racion(f, metrica) or "—"}</td>'
+        celdas += "".join(f'<td>{fmt_valor(k, f[k])}</td>' for k in cols[1:])
         filas.append(
             f'<tr><th scope="row">{i}</th>'
-            f'<td class="ranking-nombre"><a href="alimento-{slug(f["id"])}.html"><span aria-hidden="true">{f.get("emoji", "")}</span> {esc(nombres[i - 1])}</a></td>'
+            f'<td class="ranking-nombre"><a href="{href_ficha(f["id"])}"><span aria-hidden="true">{f.get("emoji", "")}</span> {esc(nombres[i - 1])}</a></td>'
             f'{celdas}<td>{badge(f["rating"])}</td></tr>'
         )
 
@@ -140,7 +187,7 @@ def render_ranking(r, lista, marco, todos_rankings):
                 "description": descripcion,
                 "numberOfItems": n,
                 "itemListElement": [
-                    {"@type": "ListItem", "position": i, "name": nombres[i - 1], "url": f'{SITE_URL}/alimento-{slug(f["id"])}.html'}
+                    {"@type": "ListItem", "position": i, "name": nombres[i - 1], "url": f'{SITE_URL}/{href_ficha(f["id"])}'}
                     for i, f in enumerate(lista[:10], 1)
                 ],
             },
@@ -151,11 +198,11 @@ def render_ranking(r, lista, marco, todos_rankings):
     cuerpo = f'''
   <section class="section">
     <div class="container">
-      <p class="reveal receta-breadcrumb"><a href="index.html">Inicio</a> › <a href="rankings.html">Rankings de alimentos</a> › {esc(r["h1"])}</p>
-      <h1 class="ficha-titulo reveal">{esc(r["h1"])}</h1>
-      <p class="section-sub reveal" style="text-align:left;margin:0 0 20px">{esc(intro)}</p>
+      <nav class="receta-breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a> › <a href="rankings.html">Rankings de alimentos</a> › {esc(r["h1"])}</nav>
+      <h1 class="ficha-titulo">{esc(r["h1"])}</h1>
+      <p class="section-sub" style="text-align:left;margin:0 0 20px">{esc(intro)}</p>
 
-      <div class="ranking-tabla-wrap reveal">
+      <div class="ranking-tabla-wrap">
         <table class="ranking-tabla">
           <caption class="sr-only">{esc(r["h1"])}: valores por 100 g</caption>
           <thead><tr><th scope="col">#</th><th scope="col">Alimento</th>{cabeceras}<th scope="col">Nota</th></tr></thead>
@@ -165,6 +212,8 @@ def render_ranking(r, lista, marco, todos_rankings):
         </table>
       </div>
 
+      <h2 class="ficha-sub">Cómo usar esta lista</h2>
+      <p class="food-motivo">{esc(EDITORIAL.get(r["slug"], ""))}</p>
       <p class="food-motivo">{esc(NOTA_METRICA[metrica])} Todos los valores son por 100 g del alimento tal como aparece en su ficha (crudo, cocido o seco según el caso). La nota A-E de HSNutrición resume la calidad nutricional global, no solo este nutriente (<a href="metodologia.html">ver metodología</a>).</p>
 
       {LINEA_REVISION}
@@ -255,7 +304,7 @@ def actualizar_indice_portada(foods):
     )
     orden = sorted(foods.values(), key=lambda f: formatear_nombre(f["nombre"]).lower())
     lis = "\n".join(
-        f'          <li><a href="alimento-{slug(f["id"])}.html">{esc(formatear_nombre(f["nombre"]))}</a></li>' for f in orden
+        f'          <li><a href="{href_ficha(f["id"])}">{esc(formatear_nombre(f["nombre"]))}</a></li>' for f in orden
     )
     bloque = f'''{ini} (generado por scripts/generar_rankings.py) -->
       <div class="indice-alimentos">

@@ -22,6 +22,18 @@
   function slugAlimento(foodId) {
     return foodId.replace(/^ia_/, "").replace(/_/g, "-");
   }
+  // Fichas fusionadas (scripts/generar_recetas.py, FICHAS_FUSIONADAS): el alimento en seco y cocinado comparten
+  // una sola página; el secundario enlaza a su sección dentro de la ficha principal.
+  const FICHA_SECUNDARIA = {
+    arroz_blanco_seco: "arroz-blanco.html#en-seco", arroz_integral_seco: "arroz-integral.html#en-seco",
+    pasta_blanca_seca: "pasta-blanca.html#en-seco", pasta_integral_seca: "pasta-integral.html#en-seco",
+    quinoa_seca: "quinoa.html#en-seco", cuscus_seco: "cuscus.html#en-seco", bulgur_seco: "bulgur.html#en-seco",
+    mijo_seco: "mijo.html#en-seco", trigo_sarraceno_seco: "trigo-sarraceno.html#en-seco", cebada_seca: "cebada.html#en-seco",
+    lentejas_cocidas: "lentejas.html#cocidas", ia_patata_cocida: "patata.html#cocida",
+  };
+  function hrefFicha(foodId) {
+    return "alimento-" + (FICHA_SECUNDARIA[foodId] || slugAlimento(foodId) + ".html");
+  }
 
   /* ================= Detección de alimentos en texto ================= */
   function detectarAlimentos(texto) {
@@ -47,28 +59,15 @@
     return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  // Da formato consistente a los nombres de alimentos (vengan de data.js o de
-  // la IA): "Primera Letra De Cada Palabra En Mayúscula" salvo conectores
-  // (de, la, el...), y todo el contenido entre paréntesis en minúsculas.
-  // Preserva siglas ya escritas en mayúsculas (p. ej. "AOVE").
-  const CONECTORES_MINUSCULA = new Set([
-    "de", "del", "la", "el", "los", "las", "y", "e", "o", "u",
-    "en", "a", "al", "con", "sin", "por", "para", "un", "una", "unos", "unas"
-  ]);
+  // Da formato consistente a los nombres de alimentos (vengan de data.js o de la IA).
   function formatearNombre(nombre) {
+    // En español solo va con mayúscula la primera palabra ("Café solo"): se respeta la capitalización del dato
+    // (que ya trae siglas y nombres propios, como AOVE o Brasil) y solo se asegura la mayúscula inicial.
     if (!nombre) return nombre;
     const idxParen = nombre.indexOf("(");
     const principal = (idxParen === -1 ? nombre : nombre.slice(0, idxParen)).trim();
     const parentesis = (idxParen === -1 ? "" : nombre.slice(idxParen)).toLowerCase();
-
-    const resultado = principal.split(" ").filter(Boolean).map((palabra, i) => {
-      const esSigla = palabra.length >= 2 && palabra === palabra.toUpperCase() && palabra !== palabra.toLowerCase();
-      if (esSigla) return palabra;
-      const min = palabra.toLowerCase();
-      if (i > 0 && CONECTORES_MINUSCULA.has(min)) return min;
-      return min.charAt(0).toUpperCase() + min.slice(1);
-    }).join(" ");
-
+    const resultado = principal.charAt(0).toUpperCase() + principal.slice(1);
     return parentesis ? `${resultado} ${parentesis}` : resultado;
   }
 
@@ -223,7 +222,7 @@
       </div>
       <p class="food-motivo food-motivo-principal clamped">${food.motivo}</p>
       <button class="leer-mas-toggle" type="button" hidden>Leer más</button>
-      ${IDS_CON_PAGINA_PROPIA.has(food.id) ? `<a class="food-page-link" href="alimento-${slugAlimento(food.id)}.html">Ver ficha completa <span aria-hidden="true">→</span></a>` : ""}
+      ${IDS_CON_PAGINA_PROPIA.has(food.id) ? `<a class="food-page-link" href="${hrefFicha(food.id)}">Ver ficha completa <span aria-hidden="true">→</span></a>` : ""}
     `;
 
     // El texto de descripción se trunca a 3 líneas por defecto (como en WhatsApp)
@@ -1018,7 +1017,7 @@
         rating: food.rating, medida, gramos, raciones: 1, tiempo: "0 min",
         etiquetas: etiquetas.split(","), momento: momentos.split("").map(l => LETRA_MOMENTO[l]),
         ingredientes: [{ foodId, cantidad: gramos }],
-        href: IDS_CON_PAGINA_PROPIA.has(foodId) ? `alimento-${slugAlimento(foodId)}.html` : null
+        href: IDS_CON_PAGINA_PROPIA.has(foodId) ? hrefFicha(foodId) : null
       };
     }).filter(Boolean);
     const TODOS = [...RECETAS, ...SUELTOS];
