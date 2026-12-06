@@ -829,7 +829,11 @@ const FOODS = [
   {
     id: "zumo_envasado",
     nombre: "Zumo de fruta envasado",
-    aliases: ["zumo envasado", "zumo de naranja envasado", "zumo de fruta", "zumo"],
+    // Las formas "zumo de naranja de brick/bote/cartón…" son más largas que "zumo de naranja" (el natural),
+    // así que se detectan antes y no se confunden con el recién exprimido.
+    aliases: ["zumo envasado", "zumos envasados", "zumo de naranja envasado", "zumo de naranja de brick", "zumo de naranja de bote",
+      "zumo de naranja de cartón", "zumo de naranja de tetrabrik", "zumo de naranja industrial", "zumo de naranja de supermercado",
+      "zumo de brick", "zumo de bote", "zumo de cartón", "zumo de tetrabrik", "zumo de fruta", "zumo"],
     categorias: ["Bebidas"],
     emoji: "🧃",
     rating: "D",

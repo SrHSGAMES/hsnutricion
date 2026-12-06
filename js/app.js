@@ -1468,7 +1468,8 @@
       comidasActivas.forEach(c => menu[c].forEach(p => {
         Object.keys(macros).forEach(k => { macros[k] += macrosDe.get(p.receta.id)[k] / racionesDe(p.receta) * p.raciones; });
       }));
-      const dif = total - objetivo;
+      // Redondeada como se muestra: si el menú queda a menos de 0,5 kcal, está "justo en el objetivo" (no "+0 kcal").
+      const dif = Math.round(total - objetivo);
       const pct = objetivo ? (dif / objetivo) * 100 : 0;
       const sinPlatos = comidasActivas.filter(c => menu[c].length === 0);
 
