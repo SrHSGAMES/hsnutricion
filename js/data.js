@@ -650,10 +650,11 @@ const FOODS = [
     ],
     sustitutos: [
       {
-        nombre: "Yogur natural (o griego) sin azúcar + fruta",
+        nombre: "Yogur natural sin azúcar + fruta",
         emoji: "🍓", mejor: true,
-        kcal: 59, carbs: 3.6, azucares: 3.6, proteinas: 10, grasas: 0.4, grasasSat: 0.3, fibra: 0, sodio: 36,
-        porque: "Mucha más proteína y menos azúcar; añade fruta fresca troceada para conseguir dulzor natural y fibra."
+        // Valores del yogur natural (yogur_natural) por 100 g; la fruta va aparte.
+        kcal: 61, carbs: 4.7, azucares: 4.7, proteinas: 3.5, grasas: 3.3, grasasSat: 2.1, fibra: 0, sodio: 46,
+        porque: "La misma proteína con menos de un tercio del azúcar (4,7 g frente a 16 g), y ese azúcar es solo la lactosa de la leche, no azúcar añadido. Añade fruta fresca troceada para conseguir dulzor natural y fibra; si eliges yogur griego o skyr natural, además ganas proteína."
       }
     ]
   },
